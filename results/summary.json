@@ -1,0 +1,66 @@
+{
+  "test_window": "2025-11-01 to 2026-10-31 (Europe/London)",
+  "n_sp_test": 17520,
+  "battery": {
+    "power_mw": 1.0,
+    "energy_mwh": 2.0,
+    "eta_rt": 0.88,
+    "deg_cost": 5.0,
+    "dt_h": 0.5
+  },
+  "horizon_sp": 12,
+  "pf_imbalance_share_from_top1pct_spread_periods": 0.07309049714416185,
+  "top1pct_abs_spread_threshold_gbp": 90.06060000000033,
+  "bootstrap_daily_differences": {
+    "rolling 6h LP, GBM mean minus rolling 6h LP, same SP yesterday": {
+      "mean_gbp_per_day": 88.95561252415135,
+      "ci95": [
+        75.81547381001096,
+        101.03819949074727
+      ]
+    },
+    "rolling 6h LP, GBM mean minus rolling 6h LP, persistence (t-4)": {
+      "mean_gbp_per_day": 53.543777596887956,
+      "ci95": [
+        39.476127535361044,
+        68.7339669057528
+      ]
+    },
+    "rolling 6h LP, GBM mean minus D-1 persistence schedule, settled MID": {
+      "mean_gbp_per_day": 8.577529395757837,
+      "ci95": [
+        0.5851817545513106,
+        18.704896983547073
+      ]
+    },
+    "rolling 6h LP, GBM P50 minus rolling 6h LP, GBM mean": {
+      "mean_gbp_per_day": -2.6998359141159094,
+      "ci95": [
+        -10.387661027118465,
+        4.091565364197034
+      ]
+    },
+    "rolling 6h LP, GBM P50 minus D-1 persistence schedule, settled MID": {
+      "mean_gbp_per_day": 5.877693481641926,
+      "ci95": [
+        -3.5015081527731113,
+        15.862240402581914
+      ]
+    },
+    "rolling 6h LP, GBM P50 minus rolling 6h LP, 7-day same-SP median": {
+      "mean_gbp_per_day": 36.241553237536294,
+      "ci95": [
+        21.304878000265827,
+        48.59690735842344
+      ]
+    },
+    "D-1 persistence schedule, settled imbalance minus D-1 persistence schedule, settled MID": {
+      "mean_gbp_per_day": 5.831994699109178,
+      "ci95": [
+        0.09371148090703137,
+        12.18118474390058
+      ]
+    }
+  },
+  "runtime_s": 345
+}
