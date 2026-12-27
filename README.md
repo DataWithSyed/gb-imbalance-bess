@@ -41,6 +41,40 @@ P50 pinball losses are better (7.41 vs 9.69, 17.02 vs 18.15).
 
 ![Forecast MAE by lead](results/forecast_mae.png)
 
+### Enhancement (2026-12-27): causal rolling conformal recalibration of the 80 % band
+
+The under-coverage above is fixable without refitting: `gbimb/conformal.py` recalibrates each tail of the GBM band
+separately with **past, already published** forecast errors of the same lead (asymmetric conformal / conformalised
+quantile regression, Romano, Patterson & Candès 2019). For a forecast issued at decision *t*, the lower adjustment is the
+conformal 90 % quantile of `q10 − y` and the upper adjustment the conformal 90 % quantile of `y − q90`, over same-lead
+forecasts whose target was published by *t* (index ≤ *t* − 4) within the last **28 days** (main window; 14 and 56 days and an expanding
+window are shown as sensitivity). A negative adjustment narrows an over-wide tail. Until 200 past scores exist (the first
+~4 days of the test year, because no earlier out-of-sample forecasts are stored) the band is left unchanged.
+Run with `python scripts/run_conformal.py` (about 20 s, uses `data/forecasts_test.csv.gz` from `run_study.py`).
+
+| Band (all 12 leads, test year) | coverage | below P10 | above P90 | mean width £/MWh | P10 pinball | P90 pinball | interval score |
+|---|---|---|---|---|---|---|---|
+| GBM raw | 71.3 % | 12.1 % | 16.6 % | 110.9 | 7.41 | 10.75 | 181.6 |
+| **GBM + asymmetric conformal, 28 d** | **78.6 %** | **10.3 %** | **11.1 %** | 127.6 | **7.36** | **10.09** | **174.5** |
+| GBM + symmetric CQR, 28 d | 78.9 % | 9.3 % | 11.8 % | 128.7 | 7.42 | 10.15 | 175.7 |
+| GBM + asymmetric conformal, 14 d / 56 d | 79.1 % / 77.9 % | | | 128.7 / 125.5 | | | 174.9 / 175.3 |
+| GBM + asymmetric conformal, expanding window | 73.9 % | 11.2 % | 14.9 % | 116.2 | 7.38 | 10.44 | 178.1 |
+| Rolling 7-day climatology | 76.0 % | 11.6 % | 12.4 % | 107.3 | 9.69 | 7.33 | 170.1 |
+
+Daily-mean differences, 7-day moving-block bootstrap (2,000 draws, 95 % CI):
+
+* interval score, conformal 28 d − raw: **−7.13 [−10.06, −4.32]**; coverage **+7.3 pp [+5.0, +9.5]**; P90 pinball −0.66 [−0.93, −0.41]; P10 pinball −0.05 [−0.18, +0.06] (unchanged).
+* coverage, conformal 28 d − climatology: +2.6 pp [+1.0, +3.9]. Interval score +4.3 [−14.7, +21.7] (no clear difference), but the **P90 pinball is still worse than climatology** (+2.76 [+0.82, +4.53]), while P10 pinball stays better (−2.33 [−2.90, −1.75]).
+* By lead, coverage rises from 74.2 → 79.1 % (lead 0) and 70.1 → 78.5 % (lead 11).
+* By month: the raw band was already wide in Nov 2025 – Feb 2026 (79.6–84.5 %), where recalibration narrows it slightly (77.5–83.1 %). From March 2026 the raw band drops to 58.7–73.0 %; recalibration lifts those months to 67.3–83.0 %. **March 2026 stays under-covered (67.3 %)**, because a 28-day window lags a sudden regime change.
+* Conditional coverage is still poor (ex-post terciles of |outcome − 7-day same-SP median|, descriptive): for the third of forecasts with the largest deviation, coverage is 41.2 % raw, **53.6 %** recalibrated, 39.0 % climatology. Marginal recalibration does not make the band adapt to hard periods.
+* An expanding calibration window barely helps (73.9 %): the miscalibration drifts, so recent errors matter.
+
+The point forecasts and the paper-battery dispatch are unchanged: the dispatch uses the GBM mean / P50, not the band.
+This enhancement improves the *probabilistic* forecast's calibration; it does not change the revenue conclusion.
+
+![Conformal coverage](results/conformal_coverage.png)
+
 **Paper battery (1 MW / 2 MWh, 88 % round trip, 5 £/MWh discharged wear cost).**
 
 | Strategy (test year) | £ per MW per year | EFC | % of imbalance PF bound |
@@ -118,7 +152,8 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python scripts/fetch_data.py     # ~835 small API calls, cached in data/raw (git-ignored); ~5-20 min
 python scripts/run_study.py      # ~6 min on a laptop, < 1 GB RAM; writes results/
-python -m pytest -q              # 15 tests, offline
+python scripts/run_conformal.py  # conformal band recalibration (needs run_study.py output)
+python -m pytest -q              # 21 tests, offline
 ```
 
 ## Assumptions (all illustrative unless stated)
@@ -158,10 +193,10 @@ The Market Index Data originates from the power exchange (APX/EPEX), so **no raw
 ## Repository layout
 
 ```
-gbimb/          data fetch + panel, forecasts, LP dispatch, statistics, plots
-scripts/        fetch_data.py, run_study.py
+gbimb/          data fetch + panel, forecasts, conformal band recalibration, LP dispatch, statistics, plots
+scripts/        fetch_data.py, run_study.py, run_conformal.py
 tests/          offline unit tests (causality, LP, bootstrap, data merge)
-results/        CSV/JSON outputs and figures from the run
+results/        CSV/JSON outputs and figures from the runs (conformal_* from run_conformal.py)
 docs/           ci-example.yml (example CI workflow, not active)
 ```
 

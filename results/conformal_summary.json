@@ -1,0 +1,151 @@
+{
+  "primary": "asymmetric 28 d",
+  "warm_up_rows": 2502,
+  "n_rows": 210174,
+  "deviation_tercile_edges_gbp": [
+    16.805000000000007,
+    38.275000000000006
+  ],
+  "bootstrap_daily_differences": {
+    "winkler: asymmetric 28 d minus GBM raw": {
+      "mean": -7.13324595151258,
+      "ci95": [
+        -10.059519619428567,
+        -4.323346178955156
+      ]
+    },
+    "winkler: asymmetric 28 d minus rolling 7-day climatology": {
+      "mean": 4.320825179094843,
+      "ci95": [
+        -14.697146228014299,
+        21.707957188440073
+      ]
+    },
+    "winkler: asymmetric 14 d minus GBM raw": {
+      "mean": -6.693006085139114,
+      "ci95": [
+        -9.517717539398767,
+        -3.8117024663088697
+      ]
+    },
+    "winkler: asymmetric 56 d minus GBM raw": {
+      "mean": -6.337957053149071,
+      "ci95": [
+        -9.057888273337639,
+        -3.8807180205270577
+      ]
+    },
+    "winkler: symmetric CQR 28 d minus GBM raw": {
+      "mean": -5.928218467488009,
+      "ci95": [
+        -8.731135593886401,
+        -3.6314697506576445
+      ]
+    },
+    "coverage: asymmetric 28 d minus GBM raw": {
+      "mean": 0.07321639037787042,
+      "ci95": [
+        0.05032782803090464,
+        0.09463571653100387
+      ]
+    },
+    "coverage: asymmetric 28 d minus rolling 7-day climatology": {
+      "mean": 0.02607453082483738,
+      "ci95": [
+        0.010372211444136921,
+        0.03903333990236951
+      ]
+    },
+    "coverage: asymmetric 14 d minus GBM raw": {
+      "mean": 0.0775849133081861,
+      "ci95": [
+        0.05407827183012375,
+        0.1004270347346304
+      ]
+    },
+    "coverage: asymmetric 56 d minus GBM raw": {
+      "mean": 0.06613450466547548,
+      "ci95": [
+        0.04650734047217259,
+        0.08545784341704717
+      ]
+    },
+    "coverage: symmetric CQR 28 d minus GBM raw": {
+      "mean": 0.07570977268215207,
+      "ci95": [
+        0.05394588441367216,
+        0.0981613998080868
+      ]
+    },
+    "pinball_upper: asymmetric 28 d minus GBM raw": {
+      "mean": -0.6596805341418726,
+      "ci95": [
+        -0.9305800731164359,
+        -0.4059768523426742
+      ]
+    },
+    "pinball_upper: asymmetric 28 d minus rolling 7-day climatology": {
+      "mean": 2.7637480453072234,
+      "ci95": [
+        0.8247786238908265,
+        4.527488452877178
+      ]
+    },
+    "pinball_upper: asymmetric 14 d minus GBM raw": {
+      "mean": -0.6675505286846785,
+      "ci95": [
+        -0.940247506609733,
+        -0.4147505110664152
+      ]
+    },
+    "pinball_upper: asymmetric 56 d minus GBM raw": {
+      "mean": -0.617471031623871,
+      "ci95": [
+        -0.8759245123510088,
+        -0.38717204093333835
+      ]
+    },
+    "pinball_upper: symmetric CQR 28 d minus GBM raw": {
+      "mean": -0.6016666039005613,
+      "ci95": [
+        -0.829895125632103,
+        -0.379619961570226
+      ]
+    },
+    "pinball_lower: asymmetric 28 d minus GBM raw": {
+      "mean": -0.053644061009385284,
+      "ci95": [
+        -0.17814023072291554,
+        0.059643244608342555
+      ]
+    },
+    "pinball_lower: asymmetric 28 d minus rolling 7-day climatology": {
+      "mean": -2.33166552739774,
+      "ci95": [
+        -2.902957055544179,
+        -1.7487410966693726
+      ]
+    },
+    "pinball_lower: asymmetric 14 d minus GBM raw": {
+      "mean": -0.0017500798292329528,
+      "ci95": [
+        -0.14064005213689026,
+        0.1393790589782313
+      ]
+    },
+    "pinball_lower: asymmetric 56 d minus GBM raw": {
+      "mean": -0.016324673691035956,
+      "ci95": [
+        -0.10508813255610892,
+        0.057577924673752875
+      ]
+    },
+    "pinball_lower: symmetric CQR 28 d minus GBM raw": {
+      "mean": 0.008844757151760382,
+      "ci95": [
+        -0.1745873403915457,
+        0.16328470281775523
+      ]
+    }
+  }
+}
